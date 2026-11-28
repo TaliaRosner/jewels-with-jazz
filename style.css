@@ -149,23 +149,6 @@ nav a.nav-inquire.active {
     margin: 0 0 35px;
 }
 
-#home .hero-button {
-    display: inline-block;
-    padding: 16px 35px;
-    background-color: var(--emerald);
-    color: white;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 12px;
-    font-weight: 500;
-    transition: background-color 0.3s ease;
-}
-
-#home .hero-button:hover {
-    background-color: var(--gold);
-}
-
 .hero-image {
     position: relative;
     min-width: 0;
@@ -313,22 +296,6 @@ nav a.nav-inquire.active {
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 35px;
-}
-
-.inquiry-button {
-    display: inline-block;
-    padding: 16px 40px;
-    background-color: var(--emerald);
-    color: white;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 12px;
-    transition: background-color 0.3s ease;
-}
-
-.inquiry-button:hover {
-    background-color: var(--gold);
 }
 
 #inquire .inquiry-note {
@@ -846,19 +813,6 @@ footer > p {
     margin-bottom: 12px;
 }
 
-.process-button {
-    display: inline-block;
-    padding: 14px 28px;
-    background-color: var(--emerald);
-    color: white;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-}
-
-.process-button:hover {
-    background-color: #10543E;
-}
-
 /* Inquiry Form Typography */
 
 #jewelry-inquiry-form label {
@@ -914,37 +868,64 @@ footer > p {
 @media(prefers-reduced-motion:reduce){#jewelry-inquiry-form .form-step{animation:none}#form-progress-fill{transition:none}}
 
 /* =========================================
-   BESPOKE PROCESS - FEATURED VIDEO LAYOUT
+   BESPOKE PROCESS
    ========================================= */
 
-/* Main Layout */
-
 .bespoke-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  grid-template-areas: "steps video";
+  align-items: center;
+  gap: 65px;
   max-width: 1150px;
   margin: 45px auto 50px;
 }
 
-/* Top Section: Step 1 + Video */
-
-.bespoke-feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-  margin-bottom: 55px;
+.bespoke-steps {
+  grid-area: steps;
 }
-
-/* Individual Steps */
 
 .bespoke-step {
   min-width: 0;
+  padding: 0 0 28px;
+  border-bottom: 1px solid rgba(182, 139, 70, 0.35);
+  margin-bottom: 28px;
+}
+
+.bespoke-step:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 0;
 }
 
 .bespoke-content {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  column-gap: 15px;
+  align-items: start;
   text-align: left;
 }
 
-/* Step Numbers */
+.bespoke-content .step-number {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  margin: 10px 0 0;
+  letter-spacing: 3px;
+}
+
+.bespoke-content h2,
+.bespoke-content p {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+.bespoke-content h2 {
+  margin-bottom: 10px;
+}
+
+.bespoke-content p {
+  margin-bottom: 0;
+}
 
 .step-number {
   display: block;
@@ -955,8 +936,6 @@ footer > p {
   margin-bottom: 12px;
 }
 
-/* Script Headings */
-
 .bespoke-step h2 {
   font-family: "Italianno", cursive;
   font-size: clamp(40px, 4vw, 55px);
@@ -966,8 +945,6 @@ footer > p {
   margin-bottom: 18px;
 }
 
-/* Paragraphs */
-
 .bespoke-step p {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(20px, 1.8vw, 23px);
@@ -975,15 +952,14 @@ footer > p {
   color: #262626;
 }
 
-/* Video */
-
-.bespoke-feature .bespoke-video {
+.bespoke-video {
+  grid-area: video;
   width: 100%;
-  margin: 0;
-  padding: 0;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
-.bespoke-feature .bespoke-video video {
+.bespoke-video video {
   display: block;
   width: 100%;
   height: auto;
@@ -991,83 +967,39 @@ footer > p {
   border-radius: 4px;
 }
 
-/* Bottom Section: Steps 2 + 3 */
-
-.bespoke-bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  padding-top: 35px;
-  border-top: 1px solid rgba(182, 139, 70, 0.35);
-}
-
-.bespoke-bottom .bespoke-step:first-child {
-  padding-right: 30px;
-  border-right: 1px solid rgba(182, 139, 70, 0.35);
-}
-
-/* =========================================
-   TABLET
-   ========================================= */
-
 @media (max-width: 900px) {
-
   .bespoke-layout {
+    gap: 30px;
     margin: 35px 25px 45px;
   }
-
-  .bespoke-feature {
-    gap: 30px;
-    margin-bottom: 40px;
-  }
-
-  .bespoke-bottom {
-    gap: 30px;
-  }
-
-  .bespoke-bottom .bespoke-step:first-child {
-    padding-right: 20px;
-  }
-
 }
 
-/* =========================================
-   MOBILE
-   ========================================= */
-
 @media (max-width: 650px) {
-
   .bespoke-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "video"
+      "steps";
+    gap: 35px;
     margin: 30px 20px 40px;
   }
 
-  /* Stack Step 1 and Video */
-
-  .bespoke-feature {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    margin-bottom: 40px;
+  .bespoke-video {
+    max-width: 280px;
   }
 
-  /* Stack Steps 2 and 3 */
-
-  .bespoke-bottom {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding-top: 30px;
+  .bespoke-step {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
   }
-
-  .bespoke-bottom .bespoke-step:first-child {
-    padding-right: 0;
-    padding-bottom: 30px;
-    border-right: none;
-    border-bottom: 1px solid rgba(182, 139, 70, 0.35);
-  }
-
-  /* Center Text on Mobile */
 
   .bespoke-content {
+    display: block;
     text-align: center;
+  }
+
+  .bespoke-content .step-number {
+    margin: 0 0 12px;
   }
 
   .bespoke-step h2 {
@@ -1081,12 +1013,6 @@ footer > p {
   .step-number {
     font-size: 18px;
   }
-
-  .bespoke-feature .bespoke-video {
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
 }
 
 /* ===== TESTIMONIALS PAGE ===== */
@@ -1453,15 +1379,6 @@ footer > p {
   margin: 0 0 22px;
 }
 
-#testimonials-page .testimonials-cta .process-button {
-  display: inline-block;
-  margin: 0;
-  padding: 15px 30px;
-  background-color: #17483e;
-  color: #fff;
-  text-decoration: none;
-}
-
 /* ===== TESTIMONIALS: FINAL REFINEMENTS ===== */
 
 #testimonials-page .testimonials-intro {
@@ -1681,3 +1598,40 @@ footer > p {
   line-height: 1.1;
 }
 
+
+/* ===== SHARED PRIMARY CTA ===== */
+
+.primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 32px;
+  background-color: #17483e;
+  border: 1px solid #b68b46;
+  border-radius: 2px;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.primary-cta::after {
+  content: "\2192";
+  color: #d9bd85;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.primary-cta:hover {
+  background-color: #10543e;
+}
+
+.primary-cta:focus-visible {
+  outline: 2px solid #17483e;
+  outline-offset: 4px;
+}

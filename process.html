@@ -37,9 +37,24 @@
         <h1>My Bespoke Process</h1>
 
         <div class="bespoke-layout">
-          <!-- TOP SECTION: STEP 1 + VIDEO -->
-          <div class="bespoke-feature">
-            <!-- STEP 1 -->
+          <div class="bespoke-video">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Behind-the-scenes jewelry design video"
+            >
+              <source
+                src="videos/bespoke-process-optimized.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support video playback.
+            </video>
+          </div>
+
+          <div class="bespoke-steps">
             <article class="bespoke-step">
               <div class="bespoke-content">
                 <span class="step-number">STEP 1</span>
@@ -57,29 +72,6 @@
               </div>
             </article>
 
-            <!-- BEHIND-THE-SCENES VIDEO -->
-            <div class="bespoke-video">
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="Behind-the-scenes jewelry design video"
-              >
-                <source
-                  src="videos/bespoke-process-optimized.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support video playback.
-              </video>
-            </div>
-          </div>
-          <!-- END TOP SECTION -->
-
-          <!-- BOTTOM SECTION: STEPS 2 + 3 -->
-          <div class="bespoke-bottom">
-            <!-- STEP 2 -->
             <article class="bespoke-step">
               <div class="bespoke-content">
                 <span class="step-number">STEP 2</span>
@@ -96,7 +88,6 @@
               </div>
             </article>
 
-            <!-- STEP 3 -->
             <article class="bespoke-step">
               <div class="bespoke-content">
                 <span class="step-number">STEP 3</span>
@@ -113,12 +104,10 @@
               </div>
             </article>
           </div>
-          <!-- END BOTTOM SECTION -->
         </div>
-        <!-- END BESPOKE LAYOUT -->
 
         <!-- INQUIRY BUTTON -->
-        <a href="inquire.html" class="process-button">
+        <a href="inquire.html" class="primary-cta">
           Start Your Custom Piece
         </a>
       </section>
